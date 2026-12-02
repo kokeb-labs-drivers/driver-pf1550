@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file esp32_pf1550_port.hpp
  * @brief ESP-IDF port for the PF1550 driver: i2c_master for the bus, GPIO for STANDBY and INTB,

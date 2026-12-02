@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file pf1550_basic_example.cpp
  * @brief Start the PF1550, write the application's configuration, then log the charger and LDO1

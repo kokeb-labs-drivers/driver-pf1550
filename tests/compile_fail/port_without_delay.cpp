@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file port_without_delay.cpp
  * @brief Must NOT compile: the DVS-done wait needs the port's DelayUs().

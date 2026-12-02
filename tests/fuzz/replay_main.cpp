@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file replay_main.cpp
  * @brief Runs a fuzz target over saved inputs, for compilers without libFuzzer.

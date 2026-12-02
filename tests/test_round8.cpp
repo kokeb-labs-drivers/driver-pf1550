@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file test_round8.cpp
  * @brief The eighth round (a fuzz finding): the reset evidence of a rail control register is the

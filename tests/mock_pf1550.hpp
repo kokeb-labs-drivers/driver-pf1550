@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file mock_pf1550.hpp
  * @brief An independent register model of the PF1550 for the host tests.

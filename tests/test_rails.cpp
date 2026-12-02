@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file test_rails.cpp
  * @brief Rail readout, voltage and enable changes, the load switch. (T20 to T23.)

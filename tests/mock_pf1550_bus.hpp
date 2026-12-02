@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file mock_pf1550_bus.hpp
  * @brief I2C mock ports over the register model. The transaction decoding here is the only
@@ -15,6 +17,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "bit_cast_compat.hpp"
 #include "mock_pf1550.hpp"
 #include "pf1550_i2c_interface.hpp"
 #include "pf1550_types.hpp"
@@ -56,7 +59,7 @@ struct MockBusState {
   uint8_t raise_bit = 0;
 
   void Own(const uint8_t* p) noexcept {
-    const auto at = std::bit_cast<std::uintptr_t>(p);
+    const auto at = kb_test_compat::BitCast<std::uintptr_t>(p);
     if ((own_hi > own_lo) && ((at < own_lo) || (at >= own_hi))) {
       ++outside;
     }

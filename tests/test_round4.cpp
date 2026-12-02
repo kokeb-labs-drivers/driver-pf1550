@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file test_round4.cpp
  * @brief The fourth review round: a cable removal while charging is reported or put right (R4-1),
@@ -8,6 +10,7 @@
 #include <bit>
 #include <cstdint>
 
+#include "bit_cast_compat.hpp"
 #include "pf1550_irq.hpp"
 #include "test_support.hpp"
 
@@ -82,7 +85,7 @@ TEST_CASE("R4-1 a refused charge start leaves the charger off") {
 
 TEST_CASE("R4-2 every buffer the port sees, of reads and of writes, is inside the driver object") {
   Live l;
-  l.rig.port.state.own_lo = std::bit_cast<std::uintptr_t>(&l.driver);
+  l.rig.port.state.own_lo = kb_test_compat::BitCast<std::uintptr_t>(&l.driver);
   l.rig.port.state.own_hi = l.rig.port.state.own_lo + sizeof(l.driver);
   CHECK(l.driver.SetRailModes(Rail::Ldo1, {true, false, false, false}).ok());
   CHECK(l.driver.SetRailModes(Rail::Ldo1, {}).ok());

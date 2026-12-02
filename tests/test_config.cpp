@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file test_config.cpp
  * @brief Validate(): limits, grids, acknowledgements and enumerators, and the codecs. (T03 to T06.)

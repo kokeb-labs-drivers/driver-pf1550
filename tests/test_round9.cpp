@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file test_round9.cpp
  * @brief The eighth review round: a charger interrupt consumed by a failed collect phase is still

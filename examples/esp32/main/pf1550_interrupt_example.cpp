@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file pf1550_interrupt_example.cpp
  * @brief Charge with the charger watchdog on, and react to INTB: log each event, service the

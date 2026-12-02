@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file test_power.cpp
  * @brief Power states: SHIP and CORE_OFF, the power-down order, the STANDBY pin, the sequencer
