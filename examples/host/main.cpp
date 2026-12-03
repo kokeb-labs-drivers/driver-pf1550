@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file main.cpp
  * @brief The PF1550 driver on your PC: start the driver against a simulated chip, configure the

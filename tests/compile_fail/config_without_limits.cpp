@@ -1,9 +1,11 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file config_without_limits.cpp
  * @brief Must NOT compile: a configuration that has no `Limits` fails `Validate()` at compile time
  * when the application asserts it (handbook KB-CPP20-013).
  *
- * EXPECT: static assertion failed
+ * EXPECT: static.assert(ion)? failed
  */
 #include "pf1550_config.hpp"
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file test_round10.cpp
  * @brief The ninth review round: a charger status byte that `ReadRegister()` read (and, on a chip

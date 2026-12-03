@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file test_round5.cpp
  * @brief The fifth review round: the guards of the cable-removal check that survived (a limit

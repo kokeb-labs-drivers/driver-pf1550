@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-pf1550 authors
 """Coverage matrix of the PF1550 driver: check it, or regenerate its markdown page.
 
 docs/coverage-matrix.csv is the source: one row per datasheet parameter with the driver API, the model

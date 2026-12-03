@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file test_round3.cpp
  * @brief The third review round: a cable removal is not a chip reset (N1), a switch-off is sent
@@ -9,6 +11,7 @@
 #include <bit>
 #include <cstdint>
 
+#include "bit_cast_compat.hpp"
 #include "pf1550_irq.hpp"
 #include "test_support.hpp"
 
@@ -135,10 +138,10 @@ TEST_CASE("N2 another device answering as DEVICE_ID does stop the switch-off cal
 TEST_CASE("N3 the transfer buffers are inside the driver object, not on the stack") {
   Live l;
   CHECK(l.driver.SetRailModes(Rail::Ldo1, {true, false, false, false}).ok());
-  const auto begin = std::bit_cast<std::uintptr_t>(&l.driver);
+  const auto begin = kb_test_compat::BitCast<std::uintptr_t>(&l.driver);
   const auto end = begin + sizeof(l.driver);
   const auto inside = [&](const uint8_t* p) {
-    const auto at = std::bit_cast<std::uintptr_t>(p);
+    const auto at = kb_test_compat::BitCast<std::uintptr_t>(p);
     return (at >= begin) && (at < end);
   };
   CHECK(inside(l.rig.port.state.seen_tx));

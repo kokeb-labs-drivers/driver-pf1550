@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file test_round2.cpp
  * @brief The second review round, one test per finding: a switch-off is never refused (F2), the

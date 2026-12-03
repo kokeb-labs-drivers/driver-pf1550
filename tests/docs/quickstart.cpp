@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-pf1550 authors
 /**
  * @file quickstart.cpp
  * @brief The Quickstart page's example, compiled by the host build (never run).
