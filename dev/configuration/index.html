@@ -1638,9 +1638,9 @@ enabled without run (EN gates both); <code>Unsafe</code> for a downgrade without
 returned, in this order: limits, rail order, charger, rails, peripherals, power.</p>
 <h2 id="kconfig">Kconfig<a class="headerlink" href="#kconfig" title="Permanent link">&para;</a></h2>
 <p>Under ESP-IDF, <code>idf.py menuconfig</code> shows <strong>PF1550 power management IC</strong> when the driver is a component of the project
-(<a href="../installation/">Installation</a>); the menu is <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/370a1cf5cf88f6345fed9c1cabf4f62f2e0bc9a7/_config/Kconfig"><code>_config/Kconfig</code></a>. The options are only the
+(<a href="../installation/">Installation</a>); the menu is <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/c28ef256d42a8caba9d4f6f03cf8b86f67738b4d/_config/Kconfig"><code>_config/Kconfig</code></a>. The options are only the
 limits and the as-found policy, and they reach the code only through
-<a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/370a1cf5cf88f6345fed9c1cabf4f62f2e0bc9a7/inc/pf1550_kconfig.hpp"><code>inc/pf1550_kconfig.hpp</code></a>, never through a driver signature:</p>
+<a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/c28ef256d42a8caba9d4f6f03cf8b86f67738b4d/inc/pf1550_kconfig.hpp"><code>inc/pf1550_kconfig.hpp</code></a>, never through a driver signature:</p>
 <table>
 <thead>
 <tr>
