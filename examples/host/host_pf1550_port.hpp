@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pf1550 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file host_pf1550_port.hpp
  * @brief The host port: the driver's bus hooks over a simulated PF1550, so the example runs on any

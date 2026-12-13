@@ -2,7 +2,7 @@
  * @file pf1550_codec.hpp
  * @brief Register codecs of the PF1550: voltage and current grids of the data sheet tables, as
  * `constexpr` functions that are total only over the documented codes.
- * @copyright Copyright (c) 2026 The driver-pf1550 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Every encoder returns `InvalidArgument` for a value that is off the grid or in a code the data

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pf1550 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_lifecycle.cpp
  * @brief Start-up: the one start-up call, identity, the as-found charger check and the guard on

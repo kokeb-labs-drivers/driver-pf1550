@@ -12,7 +12,7 @@ description: "C++20 driver for the NXP PF1550 power management IC (single-cell L
 include_root: null
 org: "kokeb-labs-drivers"
 repo: "driver-pf1550"
-author: "The driver-pf1550 authors"
+author: "Kokeb Labs"
 license: "MIT"
 datasheet: "https://www.nxp.com/docs/en/data-sheet/PF1550.pdf"
 platforms: [host, esp32]

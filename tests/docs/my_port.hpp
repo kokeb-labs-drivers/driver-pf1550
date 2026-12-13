@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pf1550 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file my_port.hpp
  * @brief The I2C port shown on the Quickstart and Porting pages, compiled by the host build.

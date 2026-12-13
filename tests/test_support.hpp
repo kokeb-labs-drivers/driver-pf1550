@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pf1550 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_support.hpp
  * @brief Shared fixtures of the host tests: a rig (port and chip) and a valid configuration.

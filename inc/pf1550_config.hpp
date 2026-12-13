@@ -2,7 +2,7 @@
  * @file pf1550_config.hpp
  * @brief PF1550 configuration: the application's `Limits`, its explicit acknowledgements, the typed
  * configuration of every block and `Validate()`.
- * @copyright Copyright (c) 2026 The driver-pf1550 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The chip is a power supply: a wrong byte can overcharge a cell or overvolt a processor. The

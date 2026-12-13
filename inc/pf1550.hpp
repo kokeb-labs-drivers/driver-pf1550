@@ -1,7 +1,7 @@
 /**
  * @file pf1550.hpp
  * @brief PF1550 driver: the one header to include.
- * @copyright Copyright (c) 2026 The driver-pf1550 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * `pf1550::PF1550<Port>` drives one NXP PF1550 power management IC (a single-cell linear charger,

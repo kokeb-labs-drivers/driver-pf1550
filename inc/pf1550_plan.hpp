@@ -1,7 +1,7 @@
 /**
  * @file pf1550_plan.hpp
  * @brief The register writes of each configuration block as pure `constexpr` data.
- * @copyright Copyright (c) 2026 The driver-pf1550 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * A plan is a short list of `{register, mask, value}` entries: the driver reads the register,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pf1550 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file ports.cpp
  * @brief The port with every optional hook, as shown on the Porting page. Compiled, never run.

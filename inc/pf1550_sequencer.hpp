@@ -3,7 +3,7 @@
  * @brief The regulator power-up and power-down sequencer of the PF1550 as pure `constexpr` data:
  * the pre-programmed start-up options (Table 85), the sequencer timing (Table 84) and the
  * power-down order (section 10.7).
- * @copyright Copyright (c) 2026 The driver-pf1550 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The power-up order is fixed by OTP and cannot be read back over I2C (the OTP image is not

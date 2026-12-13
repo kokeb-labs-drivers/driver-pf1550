@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 The driver-pf1550 authors
+# Copyright (c) 2026 Kokeb Labs
 #===============================================================================
 # PF1550 driver: root CMake
 #===============================================================================

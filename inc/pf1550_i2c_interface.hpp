@@ -3,7 +3,7 @@
  * @file pf1550_i2c_interface.hpp
  * @brief The I2C port of the PF1550 driver: the CRTP base, its pin enums, the `I2cPort` concept
  * and the register framing.
- * @copyright Copyright (c) 2026 The driver-pf1550 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The driver never calls an SDK. It calls hooks on a class you derive from
