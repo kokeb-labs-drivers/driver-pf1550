@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pf1550 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file config_without_limits.cpp
  * @brief Must NOT compile: a configuration that has no `Limits` fails `Validate()` at compile time

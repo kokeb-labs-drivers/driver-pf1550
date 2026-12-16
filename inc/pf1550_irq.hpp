@@ -2,7 +2,7 @@
  * @file pf1550_irq.hpp
  * @brief Interrupt map of the PF1550: which register and bit holds each source, and helpers over
  * the events `ServiceInterrupts()` returns.
- * @copyright Copyright (c) 2026 The driver-pf1550 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef PF1550_IRQ_HPP
 #define PF1550_IRQ_HPP

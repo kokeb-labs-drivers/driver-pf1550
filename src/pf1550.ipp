@@ -1,7 +1,7 @@
 /**
  * @file pf1550.ipp
  * @brief PF1550 driver implementation, included by `pf1550.hpp`.
- * @copyright Copyright (c) 2026 The driver-pf1550 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Section numbers refer to the PF1550 datasheet, Rev. 7.
  */

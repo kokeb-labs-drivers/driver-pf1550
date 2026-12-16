@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pf1550 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_round7.cpp
  * @brief The seventh review round: a pending input limit check survives `ClearLatchedEvents()`

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pf1550 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_charger.cpp
  * @brief Charger status, fault classification, mode changes, restart and the watchdog. (T15 to

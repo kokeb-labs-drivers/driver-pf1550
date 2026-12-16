@@ -2,7 +2,7 @@
  * @file pf1550_types.hpp
  * @brief Public types of the PF1550 driver: errors, `Result<T>`, enumerations, units, status and
  * interrupt types.
- * @copyright Copyright (c) 2026 The driver-pf1550 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Everything here is plain data with no platform dependency. The configuration lives in

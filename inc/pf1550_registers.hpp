@@ -2,7 +2,7 @@
  * @file pf1550_registers.hpp
  * @brief PF1550 register map: addresses, bit fields, reset values and the access table (datasheet
  * section 12).
- * @copyright Copyright (c) 2026 The driver-pf1550 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Registers are 8 bits wide with 7-bit device addresses. The PMIC page is at 0x00 to 0x7F; the

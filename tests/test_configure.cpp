@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pf1550 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_configure.cpp
  * @brief Configure(): what is written, in what order, with what verification. (T07 to T14.)

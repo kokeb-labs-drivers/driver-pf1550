@@ -1,7 +1,7 @@
 /**
  * @file pf1550_kconfig.hpp
  * @brief Optional ESP-IDF layer: a `Config` built from the `CONFIG_PF1550_*` Kconfig options.
- * @copyright Copyright (c) 2026 The driver-pf1550 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Include this header only where you want menuconfig to choose the defaults; the driver never

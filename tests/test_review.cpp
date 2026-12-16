@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-pf1550 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_review.cpp
  * @brief The safety review's findings, one test each: a bad read must not reach a write (B1, M1),
