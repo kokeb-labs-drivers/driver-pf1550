@@ -50,40 +50,44 @@
 <text x="652.4" y="456.7" font-size="16" font-weight="700" fill="#7A360E">SetInputLimit()</text>
 <rect x="48" y="472.6" width="218.4" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
 <text x="56" y="490.7" font-size="16" font-weight="700" fill="#7A360E">SetBatteryOvercurrent()</text>
-<rect x="274.4" y="472.6" width="100.7" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="282.4" y="490.7" font-size="16" font-weight="700" fill="#7A360E">ReadRail()</text>
-<rect x="383.1" y="472.6" width="142.9" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="391.1" y="490.7" font-size="16" font-weight="700" fill="#7A360E">SetRailModes()</text>
-<rect x="534" y="472.6" width="150.9" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="542" y="490.7" font-size="16" font-weight="700" fill="#7A360E">SetRailVoltage()</text>
-<rect x="48" y="506.6" width="182.3" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="56" y="524.7" font-size="16" font-weight="700" fill="#7A360E">EnableLoadSwitch()</text>
-<rect x="238.3" y="506.6" width="160.5" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="246.3" y="524.7" font-size="16" font-weight="700" fill="#7A360E">SetCurrentLimit()</text>
-<rect x="406.8" y="506.6" width="166.4" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="414.8" y="524.7" font-size="16" font-weight="700" fill="#7A360E">RequestStandby()</text>
-<rect x="581.2" y="506.6" width="109.8" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="589.2" y="524.7" font-size="16" font-weight="700" fill="#7A360E">EnterShip()</text>
-<rect x="48" y="540.6" width="139.4" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="56" y="558.7" font-size="16" font-weight="700" fill="#7A360E">EnterCoreOff()</text>
-<rect x="195.4" y="540.6" width="239.2" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="203.4" y="558.7" font-size="16" font-weight="700" fill="#7A360E">CancelShutdownRequest()</text>
-<rect x="442.6" y="540.6" width="254.2" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="450.6" y="558.7" font-size="16" font-weight="700" fill="#7A360E">ReadPowerDownSequence()</text>
-<rect x="48" y="574.6" width="239.9" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="56" y="592.7" font-size="16" font-weight="700" fill="#7A360E">SetPowerDownSequence()</text>
-<rect x="295.9" y="574.6" width="139.8" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="303.9" y="592.7" font-size="16" font-weight="700" fill="#7A360E">ReadRegister()</text>
-<rect x="443.7" y="574.6" width="123.6" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="451.7" y="592.7" font-size="16" font-weight="700" fill="#7A360E">SetIrqMask()</text>
-<rect x="575.2" y="574.6" width="161.5" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="583.2" y="592.7" font-size="16" font-weight="700" fill="#7A360E">ReadCategories()</text>
-<rect x="48" y="608.6" width="121.9" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="56" y="626.7" font-size="16" font-weight="700" fill="#7A360E">ReadSense()</text>
-<rect x="177.9" y="608.6" width="174.2" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="185.9" y="626.7" font-size="16" font-weight="700" fill="#7A360E">ServiceInterrupts()</text>
-<rect x="360.1" y="608.6" width="136.7" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
-<text x="368.1" y="626.7" font-size="16" font-weight="700" fill="#7A360E">IntbAsserted()</text>
+<rect x="274.4" y="472.6" width="86.6" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="282.4" y="490.7" font-size="16" font-weight="700" fill="#7A360E">SetLed()</text>
+<rect x="369" y="472.6" width="101" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="377" y="490.7" font-size="16" font-weight="700" fill="#7A360E">ReadLed()</text>
+<rect x="477.9" y="472.6" width="100.7" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="485.9" y="490.7" font-size="16" font-weight="700" fill="#7A360E">ReadRail()</text>
+<rect x="586.7" y="472.6" width="142.9" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="594.7" y="490.7" font-size="16" font-weight="700" fill="#7A360E">SetRailModes()</text>
+<rect x="48" y="506.6" width="150.9" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="56" y="524.7" font-size="16" font-weight="700" fill="#7A360E">SetRailVoltage()</text>
+<rect x="206.9" y="506.6" width="182.3" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="214.9" y="524.7" font-size="16" font-weight="700" fill="#7A360E">EnableLoadSwitch()</text>
+<rect x="397.2" y="506.6" width="160.5" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="405.2" y="524.7" font-size="16" font-weight="700" fill="#7A360E">SetCurrentLimit()</text>
+<rect x="565.7" y="506.6" width="166.4" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="573.7" y="524.7" font-size="16" font-weight="700" fill="#7A360E">RequestStandby()</text>
+<rect x="48" y="540.6" width="109.8" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="56" y="558.7" font-size="16" font-weight="700" fill="#7A360E">EnterShip()</text>
+<rect x="165.8" y="540.6" width="139.4" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="173.8" y="558.7" font-size="16" font-weight="700" fill="#7A360E">EnterCoreOff()</text>
+<rect x="313.2" y="540.6" width="239.2" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="321.2" y="558.7" font-size="16" font-weight="700" fill="#7A360E">CancelShutdownRequest()</text>
+<rect x="48" y="574.6" width="254.2" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="56" y="592.7" font-size="16" font-weight="700" fill="#7A360E">ReadPowerDownSequence()</text>
+<rect x="310.2" y="574.6" width="239.9" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="318.2" y="592.7" font-size="16" font-weight="700" fill="#7A360E">SetPowerDownSequence()</text>
+<rect x="558.1" y="574.6" width="139.8" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="566.1" y="592.7" font-size="16" font-weight="700" fill="#7A360E">ReadRegister()</text>
+<rect x="48" y="608.6" width="123.6" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="56" y="626.7" font-size="16" font-weight="700" fill="#7A360E">SetIrqMask()</text>
+<rect x="179.6" y="608.6" width="161.5" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="187.6" y="626.7" font-size="16" font-weight="700" fill="#7A360E">ReadCategories()</text>
+<rect x="349" y="608.6" width="121.9" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="357" y="626.7" font-size="16" font-weight="700" fill="#7A360E">ReadSense()</text>
+<rect x="479" y="608.6" width="174.2" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="487" y="626.7" font-size="16" font-weight="700" fill="#7A360E">ServiceInterrupts()</text>
+<rect x="661.1" y="608.6" width="136.7" height="26" rx="13" fill="#FBEFE6" stroke="#E9C3A6" stroke-width="1"/>
+<text x="669.1" y="626.7" font-size="16" font-weight="700" fill="#7A360E">IntbAsserted()</text>
 <text x="48" y="331.4" font-size="17" font-weight="700" fill="#7A360E">HARDWARE-AGNOSTIC CORE</text>
 <text x="48" y="354.6" font-size="16" fill="#7A360E">PF1550, inc/pf1550.hpp</text>
 <rect x="405.4" y="258.4" width="49.1" height="24" rx="12" fill="#FFFFFF"/>

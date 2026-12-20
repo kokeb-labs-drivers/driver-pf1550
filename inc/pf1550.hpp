@@ -426,6 +426,28 @@ public:
    * `NotInitialized`, `DeviceReset`, `VerifyFailed`, `Bus`.
    */
   Result<void> SetBatteryOvercurrent(BatfetOc threshold, bool without_vbus) noexcept;
+  /**
+   * @brief Set the charger LED at run time (LED_PWM and LED_CNFG, Tables 170 and 172) and nothing
+   * else: the same fields as the LED block of `Configure()`, with LED_CURRENT = 01 (6 mA, the only
+   * defined code) and the reserved bits written back as read. Each register is one
+   * read-modify-write, read back. `led.apply` is ignored.
+   *
+   * `software_override = false` gives the automatic mode: the charger state machine drives the LED
+   * (Table 70: `OnWhileCharging` is on while charging, flashing at `frequency` on a charge fault,
+   * off when done or off) and LED_EN, the duty and the ramp do not matter. `software_override =
+   * true` hands the LED to LED_EN, the duty (n/32) and the ramp, at `frequency` (Table 72). The
+   * order avoids a glitch: into software control LED_PWM is written first, back to automatic
+   * LED_CNFG is.
+   * @return `Ok`, `InvalidArgument` (a duty above 32 or an unknown enumerator), `NotInitialized`,
+   * `DeviceReset`, `VerifyFailed`, `Bus`.
+   */
+  Result<void> SetLed(const LedConfig& led) noexcept;
+  /**
+   * @brief Read the charger LED setting back (LED_PWM and LED_CNFG): enable, duty, ramp, frequency,
+   * mode and override, with `apply` = true. Reads only.
+   * @return The LED setting; `NotInitialized`, `DeviceReset`, `Bus`.
+   */
+  Result<LedConfig> ReadLed() noexcept;
   /** @} */
 
   /**

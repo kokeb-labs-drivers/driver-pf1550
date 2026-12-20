@@ -35,7 +35,7 @@ are the datasheet's own (the printed page numbers).
 | Charger faults and restart | 8.9 Fault states | p. 64 | `Fault`, `RestartCharger()`, `kMaxChargerRestarts` | [API guide](api-guide.md), [Troubleshooting](troubleshooting.md) |
 | Charger watchdog | 8.9.2 Watchdog timer state | p. 65 | `WatchdogConfig`, `ServiceChargerWatchdog()`, `kWatchdogServiceMaxS` | [API guide](api-guide.md), [Troubleshooting](troubleshooting.md) |
 | Battery overcurrent limit and BATFET | 8.9.6 Battery overcurrent limit | p. 66 | `BatfetConfig`, `FaultPolicy`, `SetBatteryOvercurrent()` | [Configuration](configuration.md), [Contract](contract.md) |
-| Charger LED | 8.10 LED indicator | p. 67 | `LedConfig` | [Configuration](configuration.md) |
+| Charger LED | 8.10 LED indicator | p. 67 | `LedConfig`, `SetLed()`, `ReadLed()` | [Configuration](configuration.md) |
 | PWRON | 9.1 PWRON | p. 68 | `PowerConfig::pwron_debounce`, `ReadPowerState()` | [API guide](api-guide.md) |
 | STANDBY pin | 9.2 STANDBY | p. 69 | `RequestStandby()`, `CtrlPin::Standby`, `PowerConfig::standby_inverted` | [API guide](api-guide.md), [Porting](porting.md) |
 | RESETBMCU | 9.3 RESETBMCU | p. 69 | `PowerConfig`, `StartupProfileOf()` | [API guide](api-guide.md) |
