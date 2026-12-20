@@ -154,7 +154,7 @@ TEST_CASE("T17 ReadLed decodes what SetLed and Configure() wrote") {
   CHECK_EQ(r.value.frequency, LedFrequency::Hz256);
 }
 
-TEST_CASE("T17 SetLed after a chip reset reports it and writes nothing") {
+TEST_CASE("T17 SetLed: software control after a reset is refused, automatic is restored") {
   Config c = BaseConfig();
   c.sw1.dvs = Dvs::Enabled; // option 2 (A2): SW1 is a DVS buck
   Rig rig(2, c);
@@ -162,9 +162,28 @@ TEST_CASE("T17 SetLed after a chip reset reports it and writes nothing") {
   REQUIRE(d.EnsureInitialized().ok());
   // A change away from the start-up value (LDO1 enabled in sleep), so that a reset can be seen.
   REQUIRE(d.SetRailModes(Rail::Ldo1, {true, true, true, false}).ok());
+  REQUIRE(d.SetLed(Software(true, 16, LedFrequency::Hz1)).ok());
   rig.Chip().Reset(2);
+  rig.Chip().Poke(0x9E, 0x24); // as if the LED had stayed under software control
   rig.Chip().writes.Clear();
-  CHECK_EQ(d.SetLed(Automatic()).error, Error::DeviceReset);
+  CHECK_EQ(d.SetLed(Software(true, 8, LedFrequency::Hz8)).error, Error::DeviceReset);
   CHECK(!WroteTo(rig, 0x9C));
   CHECK(!WroteTo(rig, 0x9E));
+  CHECK(d.SetLed(Automatic()).ok()); // identified is enough
+  CHECK_EQ(rig.Chip().Peek(0x9E) & 0x3FU, 0x04U);
+}
+
+TEST_CASE("T17 SetLed: automatic is restored after a failed start, software control is not") {
+  Rig bad(1); // A1: charging with no timer, policy Report: the start fails
+  Driver d(bad.port, bad.cfg);
+  CHECK_EQ(d.EnsureInitialized().error, Error::Unsafe);
+  bad.Chip().Poke(0x9E, 0x24);
+  bad.Chip().writes.Clear();
+  CHECK_EQ(d.SetLed(Software(true, 32, LedFrequency::Hz256)).error, Error::NotInitialized);
+  CHECK(!WroteTo(bad, 0x9E));
+  CHECK(d.SetLed(Automatic()).ok());
+  CHECK_EQ(bad.Chip().Peek(0x9E) & 0x3FU, 0x04U);
+  Rig none(2);
+  Driver unidentified(none.port, none.cfg);
+  CHECK_EQ(unidentified.SetLed(Automatic()).error, Error::NotInitialized); // never identified
 }

@@ -858,7 +858,10 @@ Result<void> PF1550<Port>::SetLed(const LedConfig& led) noexcept {
       !detail::IsEnumerator(led.mode)) {
     return Result<void>::Failure(Error::InvalidArgument);
   }
-  if (const Result<void> r = requireLive(); !r) {
+  // The automatic mode shows the charger's own state (charging, a charge fault): like switching the
+  // charger off, it is never refused once the chip has been identified, also after a failed start
+  // or a reset report. Software control needs a started driver that has seen no reset.
+  if (const Result<void> r = led.software_override ? requireLive() : requireIdentified(); !r) {
     return r;
   }
   // The same two entries as the LED block of Configure() (Tables 170 and 172).

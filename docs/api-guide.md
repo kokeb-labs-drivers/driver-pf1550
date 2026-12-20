@@ -60,7 +60,9 @@ How to use the driver task by task. Every call returns `pf1550::Result<T>`: chec
   charger state machine drives the LED (Table 70: `OnWhileCharging` is on while charging, flashing at `frequency` on a
   charge fault, off when done or with the charger off); with `software_override = true` LED_EN, the duty (n/32), the
   ramp and `frequency` (0.5, 1 or 8 Hz to blink, 256 Hz to dim) drive it. Into software control LED_PWM is written
-  before LED_CNFG, back to automatic LED_CNFG first, so the LED never shows a stale duty. While the LED is under
+  before LED_CNFG, back to automatic LED_CNFG first, so the LED never shows a stale duty. The automatic mode is never
+  refused once the chip has been identified, also after a failed start or a reset report (like switching the charger
+  off); software control needs a started driver. While the LED is under
   software control it shows no charger fault: watch the charger interrupts and return to automatic, or report the
   fault another way.
 - Time is yours: the driver has no timer. The one wait it makes is bounded and goes through `DelayUs()`.

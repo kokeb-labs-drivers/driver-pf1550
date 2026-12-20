@@ -437,9 +437,13 @@ public:
    * off when done or off) and LED_EN, the duty and the ramp do not matter. `software_override =
    * true` hands the LED to LED_EN, the duty (n/32) and the ramp, at `frequency` (Table 72). The
    * order avoids a glitch: into software control LED_PWM is written first, back to automatic
-   * LED_CNFG is.
+   * LED_CNFG is. The automatic mode is never refused once the chip has been identified, also after
+   * a failed start or a reset report, so the charger's own indication can always be restored;
+   * software control needs a started driver.
+   * @param led The LED setting: `enable`, `duty_32nds` (0 to 32), `ramp`, `frequency`, `mode` and
+   * `software_override`; `apply` is ignored.
    * @return `Ok`, `InvalidArgument` (a duty above 32 or an unknown enumerator), `NotInitialized`,
-   * `DeviceReset`, `VerifyFailed`, `Bus`.
+   * `DeviceReset` (software control only), `VerifyFailed`, `Bus`.
    */
   Result<void> SetLed(const LedConfig& led) noexcept;
   /**
