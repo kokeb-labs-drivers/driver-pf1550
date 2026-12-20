@@ -1405,8 +1405,8 @@ is not one test case: it is the set of cases in those files that exercise the be
 </tr>
 <tr>
 <td>T17</td>
-<td>charging is enabled only with limits-covered registers and no fault; charging with unsafe registers is refused whatever Configure did; SetChargerMode(Charge) checks the as-found values and reports them</td>
-<td>tests/test_configure.cpp</td>
+<td>charging is enabled only with limits-covered registers and no fault; charging with unsafe registers is refused whatever Configure did; SetChargerMode(Charge) checks the as-found values and reports them; SetLed: automatic mode writes LED_CNFG = 0x04 and LED_PWM = 0x00; SetLed: software modes write the expected bytes, in a glitch-free order; SetLed keeps the reserved bits of LED_CNFG and refuses a bad request; ReadLed decodes what SetLed and Configure() wrote; SetLed: software control after a reset is refused, automatic is restored; SetLed: automatic is restored after a failed start, software control is not</td>
+<td>tests/test_configure.cpp; tests/test_led.cpp</td>
 </tr>
 <tr>
 <td>T18</td>
@@ -2237,9 +2237,9 @@ is not one test case: it is the set of cases in those files that exercise the be
 <td>REG-9C</td>
 <td>0x9C LED_PWM [CFG]</td>
 <td>Table 170 p120</td>
-<td>LedConfig.{enable, duty_32nds 0..32, ramp}</td>
+<td>LedConfig.{enable, duty_32nds 0..32, ramp} through Configure() or SetLed(); ReadLed()</td>
 <td>model output Led() per Tables 70, 71</td>
-<td>T17: tests/test_configure.cpp</td>
+<td>T17: tests/test_configure.cpp; tests/test_led.cpp</td>
 <td>OK</td>
 </tr>
 <tr>
@@ -2255,9 +2255,9 @@ is not one test case: it is the set of cases in those files that exercise the be
 <td>REG-9E</td>
 <td>0x9E LED_CNFG [CFG]</td>
 <td>Table 172 p121</td>
-<td>LedConfig.{frequency, mode, software_override}; LED_CURRENT written 01 (6 mA) when the LED is used</td>
+<td>LedConfig.{frequency, mode, software_override} through Configure() or SetLed(); ReadLed(); LED_CURRENT written 01 (6 mA) when the LED is used</td>
 <td>model output Led() and blink period</td>
-<td>T17: tests/test_configure.cpp</td>
+<td>T17: tests/test_configure.cpp; tests/test_led.cpp</td>
 <td>OK</td>
 </tr>
 <tr>

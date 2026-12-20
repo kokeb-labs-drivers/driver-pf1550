@@ -1220,8 +1220,8 @@
 </tr>
 <tr>
 <td>Charger</td>
-<td><code>ReadChargerStatus()</code>, <code>SetChargerMode()</code>, <code>RestartCharger()</code>, <code>ServiceChargerWatchdog()</code>, <code>SetInputLimit()</code>, <code>SetBatteryOvercurrent()</code></td>
-<td>yes</td>
+<td><code>ReadChargerStatus()</code>, <code>SetChargerMode()</code>, <code>RestartCharger()</code>, <code>ServiceChargerWatchdog()</code>, <code>SetInputLimit()</code>, <code>SetBatteryOvercurrent()</code>, <code>SetLed()</code>, <code>ReadLed()</code></td>
+<td>yes, except <code>ReadLed()</code></td>
 </tr>
 <tr>
 <td>Rails</td>
@@ -1259,6 +1259,16 @@
   charger. A reduction of the battery overcurrent protection needs <code>ack.allow_batfet_oc_off</code>. A cable removal puts
   the OTP input limit back (Table 163): with no charger block configured, call <code>SetInputLimit()</code> again when the input
   returns.</li>
+<li><strong>The charger LED at run time.</strong> <code>SetLed(led)</code> writes the same LED_PWM and LED_CNFG fields as the LED block of
+  <code>Configure()</code> (Tables 170 and 172), each read back; <code>ReadLed()</code> returns them. With <code>software_override = false</code> the
+  charger state machine drives the LED (Table 70: <code>OnWhileCharging</code> is on while charging, flashing at <code>frequency</code> on a
+  charge fault, off when done or with the charger off); with <code>software_override = true</code> LED_EN, the duty (n/32), the
+  ramp and <code>frequency</code> (0.5, 1 or 8 Hz to blink, 256 Hz to dim) drive it. Into software control LED_PWM is written
+  before LED_CNFG, back to automatic LED_CNFG first, so the LED never shows a stale duty. The automatic mode is never
+  refused once the chip has been identified, also after a failed start or a reset report (like switching the charger
+  off); software control needs a started driver. While the LED is under
+  software control it shows no charger fault: watch the charger interrupts and return to automatic, or report the
+  fault another way.</li>
 <li>Time is yours: the driver has no timer. The one wait it makes is bounded and goes through <code>DelayUs()</code>.</li>
 </ul>
 <h2 id="initialise-and-configure">Initialise and configure<a class="headerlink" href="#initialise-and-configure" title="Permanent link">&para;</a></h2>

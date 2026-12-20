@@ -180,7 +180,7 @@ topics:
     doc: ds
     section: "8.10 LED indicator"
     page: 67
-    driver: "`LedConfig`"
+    driver: "`LedConfig`, `SetLed()`, `ReadLed()`"
     docs: [configuration]
   - topic: "SW1 and SW2: DVS and non-DVS operation"
     doc: ds
