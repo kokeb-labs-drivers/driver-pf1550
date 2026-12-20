@@ -17,6 +17,10 @@ version bump (a minor bump before 1.0).
 - A host-test model of the chip, a fuzz target, compile-fail tests, a host example and ESP-IDF examples (configure and
   charge, interrupts and the charger watchdog).
 - Not verified on hardware.
+- Single-field setters for designs that keep the fuse settings and change one field: `SetCurrentLimit()` (SWx_ILIM,
+  Tables 116, 121 and 126), `SetInputLimit()` (VBUS_LIN_ILIM, Table 163, at most `Limits::input_max_ma`) and
+  `SetBatteryOvercurrent()` (BATFET_OC, BOVRC_NOVBUS, BOVRC_DISBATFET, Table 161, reductions acknowledged); each is
+  one read-modify-write read back (`tests/test_narrow.cpp`).
 - Ninth review: a CHG_INT byte read by `ReadRegister()` also owes the input limit check (the flag is raised where
   every status byte is noted, so the next `ServiceInterrupts()` restores the limit; `tests/test_round10.cpp`); the
   fuzz target drops its last exemption (a raw CHG_INT read) and owes the check for every charger byte the latch shows;
