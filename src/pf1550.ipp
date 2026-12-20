@@ -809,6 +809,49 @@ Result<void> PF1550<Port>::RestartCharger() noexcept {
 }
 
 template <I2cPort Port>
+Result<void> PF1550<Port>::SetInputLimit(uint16_t ma) noexcept {
+  // The checks that need no chip data come first: a bad request sends nothing.
+  const Result<uint8_t> code = InputLimitCode(ma);
+  if (!code) {
+    return Result<void>::Failure(Error::InvalidArgument);
+  }
+  if (ma > config_.limits.input_max_ma) {
+    return fail(Error::OutOfLimits, "pf1550: the input limit is above Limits");
+  }
+  if (const Result<void> r = requireLive(); !r) {
+    return r;
+  }
+  // VBUS_LIN_ILIM only (Table 163); the other bits are written back as read.
+  return update(reg::kVbusInlimCnfg, reg::VbusLinIlim::kMask,
+                static_cast<uint8_t>(static_cast<uint32_t>(code.value) << 3U));
+}
+
+template <I2cPort Port>
+Result<void> PF1550<Port>::SetBatteryOvercurrent(BatfetOc threshold, bool without_vbus) noexcept {
+  // The checks that need no chip data come first: a bad request sends nothing.
+  if (!detail::IsEnumerator(threshold)) {
+    return Result<void>::Failure(Error::InvalidArgument);
+  }
+  BatfetConfig requested{};
+  requested.oc_threshold = threshold;
+  requested.oc_keeps_closed = false;
+  requested.oc_without_vbus = without_vbus;
+  if (detail::BatfetUnacknowledged(requested, config_.ack)) {
+    return fail(Error::Unsafe, "pf1550: battery overcurrent protection reduced, not acknowledged");
+  }
+  if (const Result<void> r = requireLive(); !r) {
+    return r;
+  }
+  // BATFET_OC, BOVRC_DISBATFET = 0 (the BATFET opens on an overcurrent) and BOVRC_NOVBUS (Table
+  // 161); WDTCLR, WD_TIME and the reserved bits are written back as read.
+  const uint8_t mask =
+      detail::Or(reg::BatfetOc::kMask, detail::Or(reg::kBovrcDisbatfet, reg::kBovrcNovbus));
+  const uint8_t value = detail::Or(static_cast<uint8_t>(detail::CodeOf(threshold) << 4U),
+                                   detail::BitIf(without_vbus, reg::kBovrcNovbus));
+  return update(reg::kBatfetCnfg, mask, value);
+}
+
+template <I2cPort Port>
 Result<void> PF1550<Port>::ServiceChargerWatchdog() noexcept {
   if (const Result<void> r = requireLive(); !r) {
     return r;
@@ -1144,6 +1187,21 @@ Result<void> PF1550<Port>::SetRailVoltage(Rail rail, Microvolts uv) noexcept {
     return r;
   }
   return writeVoltage(rail, uv);
+}
+
+template <I2cPort Port>
+Result<void> PF1550<Port>::SetCurrentLimit(Rail rail, SwCurrentLimit limit) noexcept {
+  // The checks that need no chip data come first: a bad request sends nothing.
+  const bool buck = (rail == Rail::Sw1) || (rail == Rail::Sw2) || (rail == Rail::Sw3);
+  if (!buck || !detail::IsEnumerator(limit)) {
+    return Result<void>::Failure(Error::InvalidArgument);
+  }
+  if (const Result<void> r = requireLive(); !r) {
+    return r;
+  }
+  // SWx_ILIM only (Tables 116, 121, 126); TMODE_SEL and the reserved bits are written back as read.
+  return update(detail::RegsOf(rail).ctrl1, reg::BuckIlim::kMask,
+                static_cast<uint8_t>(detail::CodeOf(limit)));
 }
 
 template <I2cPort Port>

@@ -28,13 +28,13 @@ are the datasheet's own (the printed page numbers).
 | Charger input source detection | 8.2 Charger input source detection | p. 45 | `ChargerStatus::vbus`, `VbusFlags` | [API guide](api-guide.md) |
 | Charger state diagram | 8.4 Charger state diagram | p. 46 | `ChargerState`, `ReadChargerStatus()` | [API guide](api-guide.md) |
 | Charging profile | 8.5 Charging profile | p. 46 | `ChargerConfig::charge_voltage_mv`, `charge_current_ma`, `termination_ma`, timers | [Configuration](configuration.md) |
-| Power path: VSYS regulation and input current limit | 8.7 Power path features | p. 55 | `ChargerConfig::vsys_min`, `input_limit_ma`, `thermistor` | [Configuration](configuration.md) |
+| Power path: VSYS regulation and input current limit | 8.7 Power path features | p. 55 | `ChargerConfig::vsys_min`, `input_limit_ma`, `thermistor`, `SetInputLimit()` | [Configuration](configuration.md) |
 | Thermal regulation and foldback | 8.8 Thermal | p. 57 | `ChargerConfig::thermal_reg`, `thermal_foldback` | [Configuration](configuration.md) |
 | Input voltage regulation (DPM) | 8.8.3 Input voltage regulation mode | p. 59 | `VbusOptions` | [Configuration](configuration.md) |
 | JEITA thermal control | 8.8.4 JEITA thermal control | p. 62 | `JeitaConfig` | [Configuration](configuration.md) |
 | Charger faults and restart | 8.9 Fault states | p. 64 | `Fault`, `RestartCharger()`, `kMaxChargerRestarts` | [API guide](api-guide.md), [Troubleshooting](troubleshooting.md) |
 | Charger watchdog | 8.9.2 Watchdog timer state | p. 65 | `WatchdogConfig`, `ServiceChargerWatchdog()`, `kWatchdogServiceMaxS` | [API guide](api-guide.md), [Troubleshooting](troubleshooting.md) |
-| Battery overcurrent limit and BATFET | 8.9.6 Battery overcurrent limit | p. 66 | `BatfetConfig`, `FaultPolicy` | [Configuration](configuration.md), [Contract](contract.md) |
+| Battery overcurrent limit and BATFET | 8.9.6 Battery overcurrent limit | p. 66 | `BatfetConfig`, `FaultPolicy`, `SetBatteryOvercurrent()` | [Configuration](configuration.md), [Contract](contract.md) |
 | Charger LED | 8.10 LED indicator | p. 67 | `LedConfig` | [Configuration](configuration.md) |
 | PWRON | 9.1 PWRON | p. 68 | `PowerConfig::pwron_debounce`, `ReadPowerState()` | [API guide](api-guide.md) |
 | STANDBY pin | 9.2 STANDBY | p. 69 | `RequestStandby()`, `CtrlPin::Standby`, `PowerConfig::standby_inverted` | [API guide](api-guide.md), [Porting](porting.md) |

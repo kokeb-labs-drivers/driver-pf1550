@@ -401,6 +401,31 @@ public:
    *  @return `Ok`, `Unsafe`, `OutOfLimits`, `VerifyFailed`, `DeviceReset`, `Bus`, `NotInitialized`.
    */
   Result<void> ServiceChargerWatchdog() noexcept;
+  /**
+   * @brief Set the VBUS input current limit (VBUS_INLIM_CNFG.VBUS_LIN_ILIM, Table 163) and nothing
+   * else of the charger. One read-modify-write of the field, read back.
+   *
+   * For a board that limits what it draws from its input while the charger block stays as the
+   * fuses set it. A cable removal puts the OTP value back (Table 163, reset condition
+   * CHGPOK_RSTB): the driver restores this value only for a configured charger block, so call this
+   * again when the input returns. While VBUSIN is invalid the field is held in reset and the write
+   * does not hold (`VerifyFailed`).
+   * @param ma One of the 21 values of Table 163, at most `Limits.input_max_ma`.
+   * @return `Ok`, `InvalidArgument` (not a code of the table), `OutOfLimits` (above
+   * `Limits.input_max_ma`), `NotInitialized`, `DeviceReset`, `VerifyFailed`, `Bus`.
+   */
+  Result<void> SetInputLimit(uint16_t ma) noexcept;
+  /**
+   * @brief Set the battery overcurrent protection (BATFET_CNFG: BATFET_OC, BOVRC_NOVBUS, and
+   * BOVRC_DISBATFET = 0 so the BATFET opens on an overcurrent, Table 161) and nothing else of the
+   * charger. One read-modify-write, read back.
+   * @param threshold BATFET_OC; `BatfetOc::Disabled` needs `ack.allow_batfet_oc_off`.
+   * @param without_vbus BOVRC_NOVBUS: true keeps the protection on with VBUS absent; false needs
+   * `ack.allow_batfet_oc_off`.
+   * @return `Ok`, `InvalidArgument`, `Unsafe` (a reduction without its acknowledgement),
+   * `NotInitialized`, `DeviceReset`, `VerifyFailed`, `Bus`.
+   */
+  Result<void> SetBatteryOvercurrent(BatfetOc threshold, bool without_vbus) noexcept;
   /** @} */
 
   /**
@@ -445,6 +470,19 @@ public:
    * `Refused` (the rail is in low-power mode), `DeviceReset`, `VerifyFailed`, `Bus`.
    */
   Result<void> EnableLoadSwitch(Rail rail, LoadSwitchConfirm confirm) noexcept;
+  /**
+   * @brief Set a buck's peak current limit (SWx_CTRL1.SWx_ILIM, Tables 116, 121 and 126) and
+   * nothing else: no enable, voltage or other control bit is written. One read-modify-write of the
+   * ILIM field, read back.
+   *
+   * For a board whose bucks start from fuses and whose firmware may change only the limit: the
+   * block in `Configure()` also writes the buck's enables.
+   * @param rail `Rail::Sw1`, `Rail::Sw2` or `Rail::Sw3`.
+   * @param limit The limit (typical values; the minimum trip points are in Tables 19 and 20).
+   * @return `Ok`, `InvalidArgument` (not a buck), `NotInitialized`, `DeviceReset`, `VerifyFailed`,
+   * `Bus`.
+   */
+  Result<void> SetCurrentLimit(Rail rail, SwCurrentLimit limit) noexcept;
   /** @} */
 
   /**

@@ -36,8 +36,8 @@ How to use the driver task by task. Every call returns `pf1550::Result<T>`: chec
 | --- | --- | --- |
 | Lifecycle | `EnsureInitialized()`, `IsInitialized()`, `GetConfig()`, `Configure()` | `Configure()` only |
 | Identity and state | `ReadVariant()`, `ReadPowerState()`, `ReadSnapshot()`, `SelfCheck()`, `CheckChargerAgainstLimits()` | no |
-| Charger | `ReadChargerStatus()`, `SetChargerMode()`, `RestartCharger()`, `ServiceChargerWatchdog()` | yes |
-| Rails | `ReadRail()`, `SetRailModes()`, `SetRailVoltage()`, `EnableLoadSwitch()` | yes, except `ReadRail()` |
+| Charger | `ReadChargerStatus()`, `SetChargerMode()`, `RestartCharger()`, `ServiceChargerWatchdog()`, `SetInputLimit()`, `SetBatteryOvercurrent()` | yes |
+| Rails | `ReadRail()`, `SetRailModes()`, `SetRailVoltage()`, `SetCurrentLimit()`, `EnableLoadSwitch()` | yes, except `ReadRail()` |
 | Power states | `RequestStandby()`, `EnterShip()`, `EnterCoreOff()`, `CancelShutdownRequest()`, `ReadPowerDownSequence()`, `SetPowerDownSequence()` | yes, except the read |
 | Interrupts | `SetIrqMask()`, `ReadCategories()`, `ReadSense()`, `ServiceInterrupts()`, `GetLatchedEvents()`, `ClearLatchedEvents()`, `IntbAsserted()` | masks and clears only |
 | Bench | `ReadRegister()` | no, read only |
@@ -48,6 +48,13 @@ How to use the driver task by task. Every call returns `pf1550::Result<T>`: chec
 - **Dangerous calls need a token.** `EnterShip(ShipConfirm{})`, `EnterCoreOff(CoreOffConfirm{})` and
   `EnableLoadSwitch(rail, LoadSwitchConfirm{.input_mv = 1800})` take a struct that you write out, so the call site says
   what it does; the load switch token carries the input voltage of the LDO, which the driver checks against `Limits`.
+- **Single-field setters.** `SetCurrentLimit()` (SWx_ILIM), `SetInputLimit()` (VBUS_LIN_ILIM, at most
+  `Limits::input_max_ma`) and `SetBatteryOvercurrent()` (BATFET_OC, BOVRC_NOVBUS and BOVRC_DISBATFET) each write one
+  field with one read-modify-write and read it back. They serve a design whose rails and charger start from the fuses
+  and whose firmware may change only those fields: the blocks of `Configure()` also write the rail enables or the whole
+  charger. A reduction of the battery overcurrent protection needs `ack.allow_batfet_oc_off`. A cable removal puts
+  the OTP input limit back (Table 163): with no charger block configured, call `SetInputLimit()` again when the input
+  returns.
 - Time is yours: the driver has no timer. The one wait it makes is bounded and goes through `DelayUs()`.
 
 ## Initialise and configure
