@@ -1220,12 +1220,12 @@
 </tr>
 <tr>
 <td>Charger</td>
-<td><code>ReadChargerStatus()</code>, <code>SetChargerMode()</code>, <code>RestartCharger()</code>, <code>ServiceChargerWatchdog()</code></td>
+<td><code>ReadChargerStatus()</code>, <code>SetChargerMode()</code>, <code>RestartCharger()</code>, <code>ServiceChargerWatchdog()</code>, <code>SetInputLimit()</code>, <code>SetBatteryOvercurrent()</code></td>
 <td>yes</td>
 </tr>
 <tr>
 <td>Rails</td>
-<td><code>ReadRail()</code>, <code>SetRailModes()</code>, <code>SetRailVoltage()</code>, <code>EnableLoadSwitch()</code></td>
+<td><code>ReadRail()</code>, <code>SetRailModes()</code>, <code>SetRailVoltage()</code>, <code>SetCurrentLimit()</code>, <code>EnableLoadSwitch()</code></td>
 <td>yes, except <code>ReadRail()</code></td>
 </tr>
 <tr>
@@ -1252,6 +1252,13 @@
 <li><strong>Dangerous calls need a token.</strong> <code>EnterShip(ShipConfirm{})</code>, <code>EnterCoreOff(CoreOffConfirm{})</code> and
   <code>EnableLoadSwitch(rail, LoadSwitchConfirm{.input_mv = 1800})</code> take a struct that you write out, so the call site says
   what it does; the load switch token carries the input voltage of the LDO, which the driver checks against <code>Limits</code>.</li>
+<li><strong>Single-field setters.</strong> <code>SetCurrentLimit()</code> (SWx_ILIM), <code>SetInputLimit()</code> (VBUS_LIN_ILIM, at most
+  <code>Limits::input_max_ma</code>) and <code>SetBatteryOvercurrent()</code> (BATFET_OC, BOVRC_NOVBUS and BOVRC_DISBATFET) each write one
+  field with one read-modify-write and read it back. They serve a design whose rails and charger start from the fuses
+  and whose firmware may change only those fields: the blocks of <code>Configure()</code> also write the rail enables or the whole
+  charger. A reduction of the battery overcurrent protection needs <code>ack.allow_batfet_oc_off</code>. A cable removal puts
+  the OTP input limit back (Table 163): with no charger block configured, call <code>SetInputLimit()</code> again when the input
+  returns.</li>
 <li>Time is yours: the driver has no timer. The one wait it makes is bounded and goes through <code>DelayUs()</code>.</li>
 </ul>
 <h2 id="initialise-and-configure">Initialise and configure<a class="headerlink" href="#initialise-and-configure" title="Permanent link">&para;</a></h2>

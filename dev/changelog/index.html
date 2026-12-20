@@ -1133,6 +1133,10 @@ affected API.</p>
 <li>A host-test model of the chip, a fuzz target, compile-fail tests, a host example and ESP-IDF examples (configure and
   charge, interrupts and the charger watchdog).</li>
 <li>Not verified on hardware.</li>
+<li>Single-field setters for designs that keep the fuse settings and change one field: <code>SetCurrentLimit()</code> (SWx_ILIM,
+  Tables 116, 121 and 126), <code>SetInputLimit()</code> (VBUS_LIN_ILIM, Table 163, at most <code>Limits::input_max_ma</code>) and
+  <code>SetBatteryOvercurrent()</code> (BATFET_OC, BOVRC_NOVBUS, BOVRC_DISBATFET, Table 161, reductions acknowledged); each is
+  one read-modify-write read back (<code>tests/test_narrow.cpp</code>).</li>
 <li>Ninth review: a CHG_INT byte read by <code>ReadRegister()</code> also owes the input limit check (the flag is raised where
   every status byte is noted, so the next <code>ServiceInterrupts()</code> restores the limit; <code>tests/test_round10.cpp</code>); the
   fuzz target drops its last exemption (a raw CHG_INT read) and owes the check for every charger byte the latch shows;

@@ -1355,17 +1355,17 @@ is not one test case: it is the set of cases in those files that exercise the be
 </tr>
 <tr>
 <td>T07</td>
-<td>charger block writes the documented bytes and leaves the mode last; charger mode LinearOnly leaves charging off; reserved bits and fields the block does not own are preserved; JEITA, DPM, debounce and interrupt options reach their fields</td>
+<td>charger block writes the documented bytes and leaves the mode last; charger mode LinearOnly leaves charging off; reserved bits and fields the block does not own are preserved; JEITA, DPM, debounce and interrupt options reach their fields; SetInputLimit writes only VBUS_LIN_ILIM, inside Limits</td>
 <td>tests/test_charger.cpp</td>
 </tr>
 <tr>
 <td>T08</td>
-<td>the BATFET fault policy and DISBATFET are written when acknowledged</td>
+<td>the BATFET fault policy and DISBATFET are written when acknowledged; SetBatteryOvercurrent writes BATFET_OC, BOVRC_NOVBUS and BOVRC_DISBATFET only; SetBatteryOvercurrent: an acknowledged reduction is written</td>
 <td>tests/test_charger.cpp</td>
 </tr>
 <tr>
 <td>T09</td>
-<td>buck and LDO blocks: enables, voltages, current limit, forced PWM; the rail order is the caller's; a DVS step waits for the done flag, and an unchanged voltage does not; a DVS step that never finishes times out</td>
+<td>buck and LDO blocks: enables, voltages, current limit, forced PWM; the rail order is the caller's; a DVS step waits for the done flag, and an unchanged voltage does not; a DVS step that never finishes times out; SetCurrentLimit writes only the ILIM field of the buck's CTRL1</td>
 <td>tests/test_charger.cpp</td>
 </tr>
 <tr>
@@ -1733,9 +1733,9 @@ is not one test case: it is the set of cases in those files that exercise the be
 <td>REG-36</td>
 <td>0x36 SW1_CTRL1 [CFG]</td>
 <td>Table 116 p93</td>
-<td>BuckConfig.current_limit (ILIM 1.0/1.2/1.5/2.0 A typ); TMODE_SEL not exposed</td>
+<td>SetCurrentLimit() or BuckConfig.current_limit (ILIM 1.0/1.2/1.5/2.0 A typ); TMODE_SEL not exposed</td>
 <td>ILIM stored; limit fault injected by test</td>
-<td>T01,T15: tests/test_config.cpp; inc/pf1550_codec.hpp (static_assert); tests/test_irq.cpp; tests/test_rails.cpp</td>
+<td>T01,T15,T09: tests/test_config.cpp; tests/test_narrow.cpp; inc/pf1550_codec.hpp (static_assert); tests/test_irq.cpp; tests/test_rails.cpp</td>
 <td>OK</td>
 </tr>
 <tr>
@@ -1778,9 +1778,9 @@ is not one test case: it is the set of cases in those files that exercise the be
 <td>REG-3C</td>
 <td>0x3C SW2_CTRL1 [CFG]</td>
 <td>Table 121 p94</td>
-<td>BuckConfig.current_limit (ILIM 1.0/1.2/1.5/2.0 A typ); TMODE_SEL not exposed</td>
+<td>SetCurrentLimit() or BuckConfig.current_limit (ILIM 1.0/1.2/1.5/2.0 A typ); TMODE_SEL not exposed</td>
 <td>ILIM stored; limit fault injected by test</td>
-<td>T01,T15: tests/test_config.cpp; inc/pf1550_codec.hpp (static_assert); tests/test_irq.cpp; tests/test_rails.cpp</td>
+<td>T01,T15,T09: tests/test_config.cpp; tests/test_narrow.cpp; inc/pf1550_codec.hpp (static_assert); tests/test_irq.cpp; tests/test_rails.cpp</td>
 <td>OK</td>
 </tr>
 <tr>
@@ -1823,9 +1823,9 @@ is not one test case: it is the set of cases in those files that exercise the be
 <td>REG-42</td>
 <td>0x42 SW3_CTRL1 [CFG]</td>
 <td>Table 126 p96</td>
-<td>BuckConfig.current_limit SW3; TMODE_SEL not exposed</td>
+<td>SetCurrentLimit() or BuckConfig.current_limit SW3; TMODE_SEL not exposed</td>
 <td>ILIM stored</td>
-<td>T01,T15: tests/test_config.cpp; inc/pf1550_codec.hpp (static_assert); tests/test_irq.cpp; tests/test_rails.cpp</td>
+<td>T01,T15,T09: tests/test_config.cpp; tests/test_narrow.cpp; inc/pf1550_codec.hpp (static_assert); tests/test_irq.cpp; tests/test_rails.cpp</td>
 <td>OK</td>
 </tr>
 <tr>
@@ -2156,9 +2156,9 @@ is not one test case: it is the set of cases in those files that exercise the be
 <td>REG-91</td>
 <td>0x91 BATFET_CNFG [GUARD]</td>
 <td>Table 161 p114</td>
-<td>ChargerConfig.batfet.{oc_threshold, oc_keeps_closed, oc_without_vbus}, watchdog.time; ServiceChargerWatchdog() writes WDTCLR</td>
+<td>SetBatteryOvercurrent() or ChargerConfig.batfet.{oc_threshold, oc_keeps_closed, oc_without_vbus}, watchdog.time; ServiceChargerWatchdog() writes WDTCLR</td>
 <td>BATFET overcurrent, watchdog</td>
-<td>T08,T09,T05: tests/test_charger.cpp; tests/test_config.cpp</td>
+<td>T08,T09,T05: tests/test_charger.cpp; tests/test_config.cpp; tests/test_narrow.cpp</td>
 <td>OK</td>
 </tr>
 <tr>
@@ -2174,9 +2174,9 @@ is not one test case: it is the set of cases in those files that exercise the be
 <td>REG-94</td>
 <td>0x94 VBUS_INLIM_CNFG [GUARD]</td>
 <td>Table 163 p116</td>
-<td>ChargerConfig.input_limit_ma (21 codes) &lt;= Limits.input_max_ma</td>
+<td>SetInputLimit() or ChargerConfig.input_limit_ma (21 codes) &lt;= Limits.input_max_ma</td>
 <td>input limit applied</td>
-<td>T01,T02,T11,T05: tests/test_config.cpp; inc/pf1550_codec.hpp (static_assert); tests/test_review.cpp; tests/test_charger.cpp</td>
+<td>T01,T02,T11,T05,T07: tests/test_config.cpp; tests/test_narrow.cpp; inc/pf1550_codec.hpp (static_assert); tests/test_review.cpp; tests/test_charger.cpp</td>
 <td>OK</td>
 </tr>
 <tr>
