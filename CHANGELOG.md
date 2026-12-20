@@ -21,6 +21,12 @@ version bump (a minor bump before 1.0).
   Tables 116, 121 and 126), `SetInputLimit()` (VBUS_LIN_ILIM, Table 163, at most `Limits::input_max_ma`) and
   `SetBatteryOvercurrent()` (BATFET_OC, BOVRC_NOVBUS, BOVRC_DISBATFET, Table 161, reductions acknowledged); each is
   one read-modify-write read back (`tests/test_narrow.cpp`).
+- Run-time charger LED control: `SetLed()` writes LED_PWM and LED_CNFG (Tables 170 and 172) as the LED block of
+  `Configure()` does, each register one read-modify-write read back, in an order that does not glitch (into software
+  control LED_PWM first, back to automatic LED_CNFG first); `ReadLed()` reads the setting back. A board can keep the
+  automatic mode (the charger state machine drives the LED, Table 70) and switch to software control and back at run
+  time. The automatic mode is never refused once the chip has been identified, so a failed start or a reset report
+  can still restore the charger's own indication (`tests/test_led.cpp`).
 - Ninth review: a CHG_INT byte read by `ReadRegister()` also owes the input limit check (the flag is raised where
   every status byte is noted, so the next `ServiceInterrupts()` restores the limit; `tests/test_round10.cpp`); the
   fuzz target drops its last exemption (a raw CHG_INT read) and owes the check for every charger byte the latch shows;

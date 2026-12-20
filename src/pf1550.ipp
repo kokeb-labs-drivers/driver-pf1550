@@ -852,6 +852,61 @@ Result<void> PF1550<Port>::SetBatteryOvercurrent(BatfetOc threshold, bool withou
 }
 
 template <I2cPort Port>
+Result<void> PF1550<Port>::SetLed(const LedConfig& led) noexcept {
+  // The checks that need no chip data come first: a bad request sends nothing.
+  if ((led.duty_32nds > 32U) || !detail::IsEnumerator(led.frequency) ||
+      !detail::IsEnumerator(led.mode)) {
+    return Result<void>::Failure(Error::InvalidArgument);
+  }
+  // The automatic mode shows the charger's own state (charging, a charge fault): like switching the
+  // charger off, it is never refused once the chip has been identified, also after a failed start
+  // or a reset report. Software control needs a started driver that has seen no reset.
+  if (const Result<void> r = led.software_override ? requireLive() : requireIdentified(); !r) {
+    return r;
+  }
+  // The same two entries as the LED block of Configure() (Tables 170 and 172).
+  Config c{};
+  c.led = led;
+  c.led.apply = true;
+  const auto plan = detail::PeripheralPlan(c);
+  const detail::RegWrite& pwm = plan[3];
+  const detail::RegWrite& cnfg = plan[4];
+  // Into software control the duty is set before LEDOVRD hands the LED over; back to automatic
+  // the state machine takes the LED before LED_PWM changes.
+  const detail::RegWrite& first = led.software_override ? pwm : cnfg;
+  const detail::RegWrite& second = led.software_override ? cnfg : pwm;
+  if (const Result<void> r = update(first.reg, first.mask, first.value); !r) {
+    return r;
+  }
+  return update(second.reg, second.mask, second.value);
+}
+
+template <I2cPort Port>
+Result<LedConfig> PF1550<Port>::ReadLed() noexcept {
+  if (const Result<void> r = requireLive(); !r) {
+    return Result<LedConfig>::Failure(r.error);
+  }
+  const Result<uint8_t> pwm = rdChecked(reg::kLedPwm);
+  if (!pwm) {
+    return Result<LedConfig>::Failure(pwm.error);
+  }
+  const Result<uint8_t> cnfg = rdChecked(reg::kLedCnfg);
+  if (!cnfg) {
+    return Result<LedConfig>::Failure(cnfg.error);
+  }
+  LedConfig led{};
+  led.apply = true;
+  led.enable = (pwm.value & reg::kLedEn) != 0U;
+  led.duty_32nds = static_cast<uint8_t>(pwm.value & reg::LedPwmDuty::kMask);
+  led.ramp = (pwm.value & reg::kLedRamp) != 0U;
+  led.frequency = static_cast<LedFrequency>(cnfg.value & reg::LedFreq::kMask);
+  led.mode =
+      ((cnfg.value & reg::kLedCfg) != 0U) ? LedMode::FlashWhileCharging : LedMode::OnWhileCharging;
+  led.software_override = (cnfg.value & reg::kLedOvrd) != 0U;
+  return Result<LedConfig>::Success(led);
+}
+
+template <I2cPort Port>
 Result<void> PF1550<Port>::ServiceChargerWatchdog() noexcept {
   if (const Result<void> r = requireLive(); !r) {
     return r;
