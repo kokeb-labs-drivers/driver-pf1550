@@ -998,7 +998,7 @@ three linear regulators and an RTC supply (1 General description, p. 1).</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>The PF1550 in the middle, drawn as its HVQFN-40 package. On the left the MCU that runs the driver, joined to it by I2C. To the right, what the chip drives, in the order the power flows. Below it, what the chip reads back. The tiles at the bottom are the headline numbers, each with the datasheet section and page it comes from.</p>
-<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/788f208317618a545100adf6ef6190be9dbd6145/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
 </details>
 <h2 id="what-it-does">What it does<a class="headerlink" href="#what-it-does" title="Permanent link">&para;</a></h2>
 <figure class="kb-figure">
@@ -1009,7 +1009,7 @@ three linear regulators and an RTC supply (1 General description, p. 1).</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>Each card is one function of the PF1550: an icon, its name and what it does for the application. The filled pill says how this driver covers it (legend below); the outlined pills are the chip registers behind it. The coverage table in the README gives the driver calls and the datasheet section of each card.</p>
-<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/788f208317618a545100adf6ef6190be9dbd6145/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
 </details>
 <h2 id="where-it-is-used">Where it is used<a class="headerlink" href="#where-it-is-used" title="Permanent link">&para;</a></h2>
 <!-- generated: chip-uses -->
@@ -1034,7 +1034,7 @@ three linear regulators and an RTC supply (1 General description, p. 1).</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>The PF1550's function blocks inside its outline. Arrows between blocks carry signals or data in the direction they point (both ways where they have two heads). The package pins stand on the left and right edges with their numbers, each wired to the block it reaches.</p>
-<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/788f208317618a545100adf6ef6190be9dbd6145/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
 </details>
 <h2 id="pins-and-wiring">Pins and wiring<a class="headerlink" href="#pins-and-wiring" title="Permanent link">&para;</a></h2>
 <figure class="kb-figure">
@@ -1045,7 +1045,7 @@ three linear regulators and an RTC supply (1 General description, p. 1).</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>The PF1550 seen from the top, in its HVQFN-40 package. Pin 1 is marked by the dot; the numbers run counter-clockwise from it. Each pad is coloured by the pin's electrical type (legend below). Next to it is the pin's name and, in mono, the hook of the driver's port that drives or reads it; a pin without a hook is not used by the driver. The dashed square is the exposed pad.</p>
-<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/788f208317618a545100adf6ef6190be9dbd6145/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
 </details>
 <figure class="kb-figure">
 <img src="diagrams/chip-wiring-typical.svg#only-light" alt="Wiring of the PF1550 for the Control connections to a host processor: Host I2C SDA to SDA (Write(), WriteRead()); Host I2C SCL to SCL (Write(), WriteRead()); Host GPIO (STANDBY) to STANDBY (GpioSet(CtrlPin::Standby)); Host GPIO (INTB) to INTB (GpioGet(CtrlPin::Intb)). Supplies, grounds and the support parts are listed under the drawing." width="1200" height="938" loading="lazy"><img src="diagrams/chip-wiring-typical.dark.svg#only-dark" alt="Wiring of the PF1550 for the Control connections to a host processor: Host I2C SDA to SDA (Write(), WriteRead()); Host I2C SCL to SCL (Write(), WriteRead()); Host GPIO (STANDBY) to STANDBY (GpioSet(CtrlPin::Standby)); Host GPIO (INTB) to INTB (GpioGet(CtrlPin::Intb)). Supplies, grounds and the support parts are listed under the drawing." width="1200" height="938" loading="lazy">
@@ -1055,7 +1055,7 @@ three linear regulators and an RTC supply (1 General description, p. 1).</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>The Host on the left, the PF1550 in the middle. Each wire to the chip is coloured by the chip pin's electrical type and carries the net name and the chip pin number above it and, under it, the driver hooks that use it (and any part on the net). The boxes underneath list the supplies, the support parts and the pins this circuit leaves unconnected.</p>
-<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/788f208317618a545100adf6ef6190be9dbd6145/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
 </details>
 <p>Every pin, the bus settings, the package and the power: <a href="hardware/">Hardware</a>.</p>
 <h2 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
