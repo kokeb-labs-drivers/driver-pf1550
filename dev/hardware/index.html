@@ -76,7 +76,7 @@
 
 
     
-  <link rel="stylesheet" href="../assets/kokeb/kokeb.css">
+  <link rel="stylesheet" href="../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../assets/kokeb/kb-learn.css">
 
     
       
@@ -1176,7 +1176,7 @@ here.</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>The PF1550 seen from the top, in its HVQFN-40 package. Pin 1 is marked by the dot; the numbers run counter-clockwise from it. Each pad is coloured by the pin's electrical type (legend below). Next to it is the pin's name and, in mono, the hook of the driver's port that drives or reads it; a pin without a hook is not used by the driver. The dashed square is the exposed pad.</p>
-<p>Drawn from: <a href="../hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="../hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
 </details>
 <!-- generated: chip-pins -->
 <p>HVQFN-40, 40 pins and an exposed pad (4.1 Pinning, p. 7).</p>
@@ -1580,7 +1580,7 @@ where the datasheet makes them registers.</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>The PF1550's function blocks inside its outline. Arrows between blocks carry signals or data in the direction they point (both ways where they have two heads). The package pins stand on the left and right edges with their numbers, each wired to the block it reaches.</p>
-<p>Drawn from: <a href="../hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="../hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
 </details>
 <p>The register map is split in two pages by address: the PMIC registers <code>0x00</code> to <code>0x6F</code> and the charger registers
 <code>0x80</code> to <code>0x9F</code>, both on the same I2C address.</p>
@@ -1642,6 +1642,22 @@ where the datasheet makes them registers.</p>
 <p>Participants, left to right: Host and PF1550. The steps run from top to bottom. Host sends START, 0x08 + W, 0x00 (DEVICE_ID) to PF1550. Host sends repeated START, 0x08 + R to PF1550. PF1550 returns 0x7C to Host. Host sends NACK, STOP to PF1550.</p>
 <p>Drawn from: <a href="../model/i2c-register-read.seq.yml"><code>docs/model/i2c-register-read.seq.yml</code></a>.</p>
 </details>
+<details class="kb-figure-steps">
+<summary>Step through this figure</summary>
+<div class="kb-walk">
+<ol class="kb-stack" id="kb-seq-i2c-register-read-1" aria-label="Participants of the figure">
+<li data-layer="host"><span><b>Host</b></span></li>
+<li data-layer="pf1550"><span><b>PF1550</b></span></li>
+</ol>
+<div class="kb-tour" data-stack="kb-seq-i2c-register-read-1">
+<div class="kb-tour__step" data-layer="host pf1550"><p><strong>Host</strong> calls <strong>PF1550</strong>: <code>START, 0x08 + W, 0x00 (DEVICE_ID)</code></p></div>
+<div class="kb-tour__step" data-layer="host pf1550"><p><strong>Host</strong> calls <strong>PF1550</strong>: <code>repeated START, 0x08 + R</code></p></div>
+<div class="kb-tour__step" data-layer="pf1550 host"><p><strong>PF1550</strong> answers <strong>Host</strong> with <code>0x7C</code></p></div>
+<div class="kb-tour__step" data-layer="host pf1550"><p><strong>Host</strong> calls <strong>PF1550</strong>: <code>NACK, STOP</code></p></div>
+</div>
+</div>
+</details>
+
 <p>An address that nothing acknowledges (no chip, no power, a wrong address) is reported as <code>Error::NoDevice</code> when your
 port has the optional <code>GetLastFailure()</code> hook; without it the driver cannot tell it from another bus fault and returns
 <code>Bus</code>.</p>
@@ -1702,7 +1718,7 @@ values are typical and marked as not confirmed.</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>A schematic. The MCU is on the left, each of its pins level with the chip pin it connects to; above each wire is the hook of the driver's port that drives or reads it. Supply pins point up to their supply and decoupling, ground pins down. Pins on the right carry the loads and the pins tied to a supply or ground; a cross marks a pin left open. A dot is a junction; wires that cross without a dot are not connected.</p>
-<p>Drawn from: <a href="../hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
+<p>Drawn from: <a href="../hardware.yml"><code>docs/hardware.yml</code></a>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a>.</p>
 </details>
 <!-- generated: chip-parts -->
 <table>
@@ -1798,11 +1814,11 @@ of the driver is in the datasheet: <a href="../datasheet/">Datasheet map</a>.</p
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_registers.hpp"><code>inc/pf1550_registers.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_registers.hpp"><code>inc/pf1550_registers.hpp</code></a></td>
 <td>The register map as the driver uses it, with datasheet table numbers</td>
 </tr>
 <tr>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_sequencer.hpp"><code>inc/pf1550_sequencer.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_sequencer.hpp"><code>inc/pf1550_sequencer.hpp</code></a></td>
 <td>The start-up options and the sequencer timing as <code>constexpr</code> data</td>
 </tr>
 </tbody>
@@ -1929,7 +1945,7 @@ of the driver is in the datasheet: <a href="../datasheet/">Datasheet map</a>.</p
   
       <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
       
-    <script>
+    <script defer src="../assets/kokeb/kb-learn.js"></script><script>
     (function () {
       function fix() {
         var buttons = document.querySelectorAll(".md-version__current");

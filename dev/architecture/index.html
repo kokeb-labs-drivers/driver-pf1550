@@ -76,7 +76,7 @@
 
 
     
-  <link rel="stylesheet" href="../assets/kokeb/kokeb.css">
+  <link rel="stylesheet" href="../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../assets/kokeb/kb-learn.css">
 
     
       
@@ -975,7 +975,7 @@
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>Top to bottom, each arrow is a call. Your application calls one object, whose public calls are listed from the umbrella header in inc/. The core turns each call into register reads and writes and hands them to the port contract (the CRTP base in inc/*_interface.hpp), which forwards them, at compile time, to the hooks of the port class you write; your port moves the bytes on the bus. The notes on the right say which layers stay the same on every MCU and which one you write. A library without a port contract has only the first two layers.</p>
-<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550.hpp"><code>inc/pf1550.hpp</code></a> <code>public calls</code>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a> <code>I2cInterface</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/docs/diagrams/figures/driver-layers.py"><code>docs/diagrams/figures/driver-layers.py</code></a>.</p>
+<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550.hpp"><code>inc/pf1550.hpp</code></a> <code>public calls</code>; <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a> <code>I2cInterface</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/docs/diagrams/figures/driver-layers.py"><code>docs/diagrams/figures/driver-layers.py</code></a>.</p>
 </details>
 <h2 id="layers">Layers<a class="headerlink" href="#layers" title="Permanent link">&para;</a></h2>
 <table>
@@ -989,37 +989,37 @@
 <tbody>
 <tr>
 <td>Core</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550.hpp"><code>inc/pf1550.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/src/pf1550.ipp"><code>src/pf1550.ipp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550.hpp"><code>inc/pf1550.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/src/pf1550.ipp"><code>src/pf1550.ipp</code></a></td>
 <td>Lifecycle, the typed calls, the guards, the read-back, the bounded waits, errors</td>
 </tr>
 <tr>
 <td>Configuration</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_config.hpp"><code>inc/pf1550_config.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_codec.hpp"><code>inc/pf1550_codec.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_config.hpp"><code>inc/pf1550_config.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_codec.hpp"><code>inc/pf1550_codec.hpp</code></a></td>
 <td><code>Limits</code>, <code>Acknowledgements</code>, every block of <code>Config</code>, <code>Validate()</code>; the datasheet grids as <code>constexpr</code> codecs</td>
 </tr>
 <tr>
 <td>Plans</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_plan.hpp"><code>inc/pf1550_plan.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_plan.hpp"><code>inc/pf1550_plan.hpp</code></a></td>
 <td>A block turned into a list of <code>{register, mask, value}</code> writes, as pure <code>constexpr</code> functions</td>
 </tr>
 <tr>
 <td>Types and registers</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_types.hpp"><code>inc/pf1550_types.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_registers.hpp"><code>inc/pf1550_registers.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_types.hpp"><code>inc/pf1550_types.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_registers.hpp"><code>inc/pf1550_registers.hpp</code></a></td>
 <td><code>Error</code>, <code>Result&lt;T&gt;</code>, the enumerations; the register map with each register's access type</td>
 </tr>
 <tr>
 <td>Interrupts</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_irq.hpp"><code>inc/pf1550_irq.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_irq.hpp"><code>inc/pf1550_irq.hpp</code></a></td>
 <td>The 31 sources: where each lives, the categories, fault classification</td>
 </tr>
 <tr>
 <td>Sequencer</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_sequencer.hpp"><code>inc/pf1550_sequencer.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_sequencer.hpp"><code>inc/pf1550_sequencer.hpp</code></a></td>
 <td>The start-up options of Table 85 and the power-up and power-down timing, as <code>constexpr</code> data</td>
 </tr>
 <tr>
 <td>Port contract</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a></td>
 <td>The CRTP base, <code>CtrlPin</code>, <code>GpioSignal</code>, <code>I2cFailure</code>, the <code>I2cPort</code> concept, the register framing</td>
 </tr>
 <tr>
@@ -1029,7 +1029,7 @@
 </tr>
 <tr>
 <td>Kconfig layer</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_kconfig.hpp"><code>inc/pf1550_kconfig.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_kconfig.hpp"><code>inc/pf1550_kconfig.hpp</code></a></td>
 <td>Optional: the limits from ESP-IDF menuconfig</td>
 </tr>
 </tbody>
@@ -1045,6 +1045,29 @@
 <p>Participants, left to right: Your code, PF1550<Port> and Your port. The steps run from top to bottom. Your code sends SetRailVoltage(Ldo1, 2.8 V) to PF1550<Port>. A note over PF1550<Port> says: grid code, Limits window, rail declared. PF1550<Port> sends WriteRead(read LDO1_VOLT) to Your port. Your port returns true, byte to PF1550<Port>. A note over PF1550<Port> says: read-modify-write, IsWritable(). PF1550<Port> sends Write(LDO1_VOLT, new byte) to Your port. PF1550<Port> sends WriteRead(read LDO1_VOLT) to Your port. Your port returns true, byte to PF1550<Port>. A note over PF1550<Port> says: equal? else VerifyFailed. PF1550<Port> returns Result<void>{Ok} to Your code.</p>
 <p>Drawn from: <a href="../model/one-call-through-the-layers.seq.yml"><code>docs/model/one-call-through-the-layers.seq.yml</code></a>.</p>
 </details>
+<details class="kb-figure-steps">
+<summary>Step through this figure</summary>
+<div class="kb-walk">
+<ol class="kb-stack" id="kb-seq-one-call-through-the-layers-1" aria-label="Participants of the figure">
+<li data-layer="app"><span><b>Your code</b></span></li>
+<li data-layer="core"><span><b>PF1550&lt;Port&gt;</b></span></li>
+<li data-layer="port"><span><b>Your port</b></span></li>
+</ol>
+<div class="kb-tour" data-stack="kb-seq-one-call-through-the-layers-1">
+<div class="kb-tour__step" data-layer="app core"><p><strong>Your code</strong> calls <strong>PF1550&lt;Port&gt;</strong>: <code>SetRailVoltage(Ldo1, 2.8 V)</code></p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>PF1550&lt;Port&gt;</strong> and <strong>Your port</strong>: grid code, Limits window, rail declared</p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>PF1550&lt;Port&gt;</strong> calls <strong>Your port</strong>: <code>WriteRead(read LDO1_VOLT)</code></p></div>
+<div class="kb-tour__step" data-layer="port core"><p><strong>Your port</strong> answers <strong>PF1550&lt;Port&gt;</strong> with <code>true, byte</code></p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>PF1550&lt;Port&gt;</strong> and <strong>Your port</strong>: read-modify-write, IsWritable()</p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>PF1550&lt;Port&gt;</strong> calls <strong>Your port</strong>: <code>Write(LDO1_VOLT, new byte)</code></p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>PF1550&lt;Port&gt;</strong> calls <strong>Your port</strong>: <code>WriteRead(read LDO1_VOLT)</code></p></div>
+<div class="kb-tour__step" data-layer="port core"><p><strong>Your port</strong> answers <strong>PF1550&lt;Port&gt;</strong> with <code>true, byte</code></p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>PF1550&lt;Port&gt;</strong> and <strong>Your port</strong>: equal? else VerifyFailed</p></div>
+<div class="kb-tour__step" data-layer="core app"><p><strong>PF1550&lt;Port&gt;</strong> answers <strong>Your code</strong> with <code>Result&lt;void&gt;{Ok}</code></p></div>
+</div>
+</div>
+</details>
+
 <p>A write is always a read, a masked change, a write and a read. <code>Configure()</code> is the same, applied to the plan of each
 block, with the charger last: a plan is a short list of <code>{register, mask, value}</code> entries that a test can check
 without a bus.</p>
@@ -1080,27 +1103,27 @@ without a bus.</p>
 <tbody>
 <tr>
 <td>The public API</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550.hpp"><code>inc/pf1550.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550.hpp"><code>inc/pf1550.hpp</code></a></td>
 </tr>
 <tr>
 <td>How a call is implemented</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/src/pf1550.ipp"><code>src/pf1550.ipp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/src/pf1550.ipp"><code>src/pf1550.ipp</code></a></td>
 </tr>
 <tr>
 <td>The configuration and its checks</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_config.hpp"><code>inc/pf1550_config.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_config.hpp"><code>inc/pf1550_config.hpp</code></a></td>
 </tr>
 <tr>
 <td>Register addresses, bits and access types</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_registers.hpp"><code>inc/pf1550_registers.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_registers.hpp"><code>inc/pf1550_registers.hpp</code></a></td>
 </tr>
 <tr>
 <td>The sequencer model</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_sequencer.hpp"><code>inc/pf1550_sequencer.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_sequencer.hpp"><code>inc/pf1550_sequencer.hpp</code></a></td>
 </tr>
 <tr>
 <td>The port contract</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/3cb5eb518694546f2076fd2105fe45b693e5e087/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-pf1550/blob/498d3e0666cc256e56658cc56a8c0594c6511a72/inc/pf1550_i2c_interface.hpp"><code>inc/pf1550_i2c_interface.hpp</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1227,7 +1250,7 @@ without a bus.</p>
   
       <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
       
-    <script>
+    <script defer src="../assets/kokeb/kb-learn.js"></script><script>
     (function () {
       function fix() {
         var buttons = document.querySelectorAll(".md-version__current");
