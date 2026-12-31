@@ -46,6 +46,7 @@ ctest --test-dir build --output-on-failure
 | [`tests/compile_fail/`](../tests/compile_fail/port_without_delay.cpp) | Code that must not compile, each for its `EXPECT:` diagnostic: a port without `DelayUs()`, a `void GpioSet()`, a `DelayUs(uint16_t)`, a hook with a narrowed parameter or without `noexcept`, a `Config` without limits, a class that is not a port |
 | [`tests/mock_pf1550.hpp`](../tests/mock_pf1550.hpp) | The register model, with its own register map; the bus framing is in `mock_pf1550_bus.hpp` |
 | [`tests/test_model.cpp`](../tests/test_model.cpp) | The model's register map against the driver's access table, and its reset values against the data sheet |
+| [`tests/test_documented.cpp`](../tests/test_documented.cpp) | Documented figures and limits: defaults, range ends, register tables |
 | [`tools/coverage_matrix.py`](../tools/coverage_matrix.py) | The coverage matrix ([`docs/coverage-matrix.csv`](coverage-matrix.csv)): totals equal [Coverage](coverage.md), every API name exists in `inc/` or `src/`, every test file exists (`pf1550_coverage_matrix`) |
 | [`tests/check_version_copy.cmake`](../tests/check_version_copy.cmake) | `_config/Doxyfile` carries the CMake version |
 | [`examples/host/`](../examples/host/README.md) | The host example, built with the test flags and run (`pf1550_host_example`) |
