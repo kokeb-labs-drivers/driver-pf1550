@@ -14,6 +14,9 @@ version bump (a minor bump before 1.0).
 
 ### Added
 
+- Tests of the register and table values, limits and edges. Mutation testing is now a check of the CI gate at
+  the standard level (80 % kill rate); mutants that cannot change behaviour are listed with their reason in
+  `_config/mutation-equivalents.yml`.
 - First version of the PF1550 driver (NXP PF1550 PMIC, I2C): typed, limit-checked and read-back configuration of the
   charger, the three buck regulators, the three LDOs, VREFDDR, VSNVS, the coin cell charger, the USBPHY LDO and the
   charger LED; the state machine, SHIP and CORE_OFF behind confirmation tokens; the power-down order behind an

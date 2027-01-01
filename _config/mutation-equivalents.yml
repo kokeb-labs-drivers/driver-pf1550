@@ -1,0 +1,54 @@
+---
+# Mutants that cannot change what the unit tests observe, each with its reason (ci-tools ru-mutation,
+# `equivalents_file`). An id that no longer matches a mutant fails the run: remove it with the code.
+equivalent:
+  - id: m-90e41ed604b1
+    reason: "pf1550.hpp:54 lcr-or: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-d76ace38b867
+    reason: "pf1550.hpp:77 lcr-or: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-370afa582b14
+    reason: "pf1550.hpp:87 lcr-or: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-39f46c4e2c48
+    reason: "pf1550.hpp:96 lcr-or: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-d4b4785498df
+    reason: "pf1550.hpp:210 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-3c414bb3661c
+    reason: "pf1550.hpp:217 bool-false: edits a static_assert that still holds: no code is generated from it"
+  - id: m-e8e9fdb77ea0
+    reason: "pf1550.hpp:217 bool-false: edits a static_assert that still holds: no code is generated from it"
+  - id: m-05ccac9995e2
+    reason: "pf1550.hpp:219 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-d80c3e530fc4
+    reason: "pf1550.hpp:265 neg: edits a static_assert that still holds: no code is generated from it"
+  - id: m-657ac4c4a50c
+    reason: "pf1550_codec.hpp:299 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-976784cbab7a
+    reason: "pf1550_codec.hpp:308 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-6b245c79bcca
+    reason: "pf1550_codec.hpp:318 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-3b011d069595
+    reason: "pf1550_detail.hpp:94 lcr-and: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-0f0108c7cd42
+    reason: "pf1550_detail.hpp:152 ror-gt: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-3fce1599c370
+    reason: "pf1550_detail.hpp:152 const: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-cb84a02b82e2
+    reason: "pf1550_detail.hpp:152 const: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-e7c8a7cd0e6c
+    reason: "pf1550_detail.hpp:152 ror-lt: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-8d08b7e30fdf
+    reason: "pf1550_i2c_interface.hpp:129 lcr-and: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-2dc60f9f07ad
+    reason: "pf1550_i2c_interface.hpp:144 ror-le: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-5a7af96e5d65
+    reason: "pf1550_i2c_interface.hpp:144 ror-ge: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-93d31909d5bc
+    reason: "pf1550_i2c_interface.hpp:144 lcr-and: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-c85fe55bfd1a
+    reason: "pf1550_i2c_interface.hpp:144 const: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-532645ec0572
+    reason: "pf1550_irq.hpp:180 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-b8fc8ec5a92c
+    reason: "pf1550_registers.hpp:408 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-9e62120801f6
+    reason: "pf1550_sequencer.hpp:230 lcr-and: edits a static_assert that still holds: no code is generated from it"
